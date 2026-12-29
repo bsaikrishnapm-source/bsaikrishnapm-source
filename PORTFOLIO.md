@@ -33,4 +33,4 @@ Ten independent case studies by Sai Krishna Banda. Each has a browser demo, a wr
 
 I use AI assistance in development. The demos use constructed examples and explicit rules. Ticket confidence values and AgentTrace outcomes are supplied inputs. Sentinel’s optional local model adapter has mock tests. Production integrations, live model quality and customer impact remain unverified.
 
-[Verification guide](CONTRIBUTING.md) · [Automated runs](https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/actions/workflows/verify.yml) · [Product roadmap](ROADMAP.md)
+[Test results](VALIDATION.md) · [Verification guide](CONTRIBUTING.md) · [Automated runs](https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/actions/workflows/verify.yml) · [Product roadmap](ROADMAP.md)
