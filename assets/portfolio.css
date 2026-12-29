@@ -1,87 +1,170 @@
 :root {
-  --ink: #102f34;
-  --green: #006c5e;
-  --muted: #4c6566;
-  --paper: #fafaf6;
-  --pale: #e7f2ea;
-  --line: #cddbd4;
-  --alert: #973c23;
-  --serif: Georgia, 'Times New Roman', serif;
-  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --ink:#0a1531;
+  --blue:#314acc;
+  --mint:#83f7dc;
+  --muted:#4a5973;
+  --paper:#f7f9fd;
+  --pale:#e5edff;
+  --line:#d8e0ed;
+  --alert:#993b17;
+  --mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;
 }
 * {box-sizing:border-box}
-body {margin:0; color:var(--ink); background:var(--paper); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums}
-main, .bar, footer {max-width:1160px; width:90%; margin:auto}
-a {color:var(--green); text-underline-offset:.23em; text-decoration-thickness:1px; font-weight:600}
-a:hover {color:var(--alert)}
-:focus-visible {outline:3px solid #cc6332; outline-offset:4px}
-.skip {position:absolute; top:-200px; background:#fff; padding:14px}
+body {
+  margin:0;
+  color:var(--ink);
+  background:var(--paper);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+main,.bar,.intro,footer {max-width:1180px; width:90%; margin:auto}
+a {color:var(--blue); text-decoration:none; font-weight:600; text-underline-offset:.26em}
+a:hover {text-decoration:underline}
+:focus-visible {outline:3px solid #e37336; outline-offset:4px}
+.skip {position:absolute; z-index:1; top:-200px; background:#fff; padding:14px}
 .skip:focus {top:0}
-.bar, .brand, nav, .links, footer {display:flex; align-items:center; gap:24px; flex-wrap:wrap}
-.bar, footer {justify-content:space-between; padding:24px 0; font-size:14px}
-.bar {border-bottom:1px solid var(--line)}
-.brand {text-decoration:none; gap:12px; color:var(--ink); font-weight:700; font-size:16px}
-.brand b {background:var(--ink); color:white; padding:7px 10px; border-radius:4px; font:600 18px/1.2 var(--serif); letter-spacing:-1px}
-nav a {text-decoration:none; color:var(--ink)}
-nav a:hover {text-decoration:underline}
 h1,h2,h3,p {margin:0}
-h1,h2 {font:normal clamp(40px,5.2vw,72px)/1.05 var(--serif); letter-spacing:-.039em; text-wrap:balance}
-h2 {font-size:clamp(32px,3.4vw,48px)}
-h3 {font-size:20px; letter-spacing:-.02em; line-height:1.25}
-.kicker, .number {font:600 12px/1.45 var(--mono); color:var(--green); text-transform:uppercase; letter-spacing:.1em}
-.intro {padding:clamp(38px,5vw,72px) 0; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4%}
-.intro .kicker, .feature .kicker, .project .kicker, .case-head .kicker {margin-bottom:16px}
-.intro>p {font-size:clamp(18px,1.5vw,22px); color:var(--muted); max-width:45ch; line-height:1.52}
-.feature {border-radius:12px; background:var(--ink); color:white; padding:clamp(24px,4vw,52px); display:grid; grid-template-columns:1fr 1fr; gap:6%; align-items:center}
-.feature .kicker {color:#ace3c8}
-.feature h2 {max-width:18ch}
-.feature .story {color:#dfebe8; margin:20px 0 28px; max-width:48ch; line-height:1.6}
-.feature a {color:white; font-size:15px}
-.feature a:hover {color:#ace3c8}
-.feature .button, .button {display:inline-block; font-weight:700; padding:12px 18px; text-decoration:none; border-radius:5px; line-height:1.45; border:0; background:var(--green); color:white; cursor:pointer; font-size:15px}
-.feature .button {background:#c7f0d7; color:var(--ink)}
-.button:hover, .feature .button:hover {color:var(--ink); background:#f2c69e}
-.links {gap:16px 22px}
-.readout {margin:0; color:var(--ink); background:var(--paper); padding:clamp(22px,2.2vw,34px); border-radius:8px}
-.readout figcaption, .row, .section-head {display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
-.readout figcaption {font-weight:700; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--line)}
-.flag {font:600 12px/1.5 var(--mono); color:var(--alert); background:#fae4d3; padding:4px 9px; border-radius:4px}
-.row {font-size:14px; margin:18px 0 6px}
-.track {background:#e0eae4; height:10px; border-radius:2px; overflow:hidden}
-.track span {display:block; height:100%; background:var(--green)}
-.track .control {background:#758a89}
-.signal {display:grid; grid-template-columns:1fr 1fr; gap:12px; border-top:1px solid var(--line); margin:22px 0 12px; padding-top:18px}
-.signal b {display:block; font:normal clamp(23px,2.2vw,32px)/1.2 var(--serif); color:var(--green)}
-.signal div:last-child b {color:var(--alert)}
-small,.fine {display:block; color:var(--muted); font-size:13px; line-height:1.5}
-.section-head {padding:60px 0 24px; border-bottom:1px solid var(--ink)}
-.work {display:grid; grid-template-columns:repeat(3,1fr); gap:4%}
-.project {padding:32px 0; display:flex; flex-direction:column}
-.project h3 {font:normal clamp(25px,2.3vw,33px)/1.12 var(--serif); letter-spacing:-.03em; text-wrap:balance}
-.project p:not(.kicker) {margin:14px 0 22px; color:var(--muted)}
-.project .links {margin-top:auto; font-size:14px}
-.directory {margin-top:14px}
-.directory article {display:grid; grid-template-columns:1.05fr 2fr auto; align-items:center; gap:4%; padding:18px 0; border-bottom:1px solid var(--line)}
-.directory h3 {font-size:17px}
+h1,h2,h3 {font-weight:700; line-height:1.08; letter-spacing:-.046em; text-wrap:balance}
+h1 {font-size:clamp(39px,5.45vw,74px); letter-spacing:-.055em}
+h2 {font-size:clamp(32px,3.1vw,44px)}
+h3 {font-size:21px; letter-spacing:-.025em; line-height:1.24}
+small,.fine {display:block; color:var(--muted); font-size:14px; line-height:1.5}
+.kicker {font:700 13px/1.4 var(--mono); color:var(--blue); text-transform:uppercase; letter-spacing:.1em; margin-bottom:16px}
+.button {
+  display:inline-block;
+  padding:14px 21px;
+  font:inherit;
+  font-weight:700;
+  border:0;
+  border-radius:10px;
+  color:white;
+  background:var(--blue);
+  cursor:pointer;
+  line-height:1.35;
+}
+.button:hover {background:#22379d; text-decoration:none}
+.bar,.brand,nav,.links,footer,.row,.section-head {display:flex; align-items:center; gap:22px; flex-wrap:wrap}
+.bar,footer,.row,.section-head {justify-content:space-between}
+.bar,footer {font-size:15px; padding:20px 0}
+.bar {border-bottom:1px solid var(--line)}
+.bar a {color:var(--ink)}
+.brand {gap:10px; font-size:18px; font-weight:700; letter-spacing:-.03em}
+.brand img {border-radius:8px}
+.brand:hover,.preview:hover {text-decoration:none}
+.links {gap:14px 22px; font-size:15px}
+.row {gap:10px}
+.mast {background:var(--ink); color:white}
+.mast .bar {border-color:#ffffff28}
+.mast a {color:white}
+.mast .contact {padding:8px 16px; border:1px solid #8291b1; border-radius:9px}
+.mast .contact:hover {border-color:var(--mint); color:var(--mint); text-decoration:none}
+.intro {display:grid; grid-template-columns:minmax(0,56fr) minmax(0,44fr); align-items:center; padding:clamp(38px,4.8vw,72px) 0}
+.intro .kicker {display:flex; align-items:center; gap:14px; color:var(--mint); font-size:14px; letter-spacing:.16em}
+.intro .kicker::before {content:""; width:36px; height:3px; background:currentColor}
+.lead {max-width:50ch; color:#ccdaf7; font-size:clamp(17px,1.5vw,21px); line-height:1.53; margin:20px 0 28px}
+.intro .button {background:var(--mint); color:var(--ink)}
+.intro .button:hover {background:#b9ffec}
+/* Reuse the right-hand diagram from the GitHub banner. The heading stays selectable. */
+.diagram {aspect-ratio:580/376; overflow:hidden; position:relative}
+.diagram img {position:absolute; right:0; height:100%; width:auto; max-width:none}
+
+section[id] {scroll-margin-top:22px}
+.feature {
+  --pad:clamp(24px,3.4vw,52px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:5%;
+  margin-top:clamp(24px,3.3vw,46px);
+  padding:var(--pad);
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:24px;
+  box-shadow:0 12px 38px #1027690a;
+}
+.feature h2 {font-size:clamp(34px,3.55vw,52px)}
+.story {margin:18px 0 26px; color:var(--muted); line-height:1.58; font-size:clamp(16px,1.25vw,18px)}
+.readout {background:#f0f4ff; border-radius:16px; padding:clamp(20px,2.1vw,32px)}
+.switch:not([hidden]) {display:flex; gap:5px; margin-bottom:19px; background:#dfe7fc; padding:4px; border-radius:12px}
+.switch button {flex:1; background:none; border:0; border-radius:9px; padding:10px 5px; cursor:pointer; color:#344564; font:inherit; font-size:14px; font-weight:600; line-height:1.3}
+.switch button[aria-pressed=true] {color:#fff; background:var(--blue); box-shadow:0 3px 8px #253d9621}
+.switch button[aria-pressed=false]:hover {background:#fff}
+.readout h3 {font-size:16px; letter-spacing:-.012em; flex:1}
+.readout {--outcome:#9c390e; --fill:#ed8952}
+.readout.pilot {--outcome:#00654f; --fill:#119480}
+#demand {font-size:32px; color:var(--outcome); letter-spacing:-.04em}
+.scale {position:relative; margin:9px 0 7px; background:#d5def5; height:14px; border-radius:4px}
+.scale::before {content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:2px; background:var(--ink); transform:translateX(-50%)}
+.scale span {display:block; height:100%; width:90%; background:var(--fill); border-radius:inherit}
+.axis {color:var(--muted); font-size:13px; position:relative}
+.axis b {color:var(--ink); position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap}
+.decision {border-top:1px solid #cbd6f0; margin-top:18px; padding-top:16px}
+#call {color:var(--outcome); font-size:21px; letter-spacing:-.025em; font-weight:700; line-height:1.25}
+#why {font-size:15px; line-height:1.45; margin:6px 0 13px}
+.readout small {font-size:13px}
+
+.section-head {padding:clamp(42px,5.4vw,72px) 0 26px; align-items:baseline; gap:12px}
+.section-head a {font-size:15px}
+.work {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2.2vw,32px)}
+.project {display:flex; flex-direction:column}
+.preview,.preview img {display:block; width:100%; height:auto; border-radius:14px}
+.preview {margin-bottom:21px}
+.project h3 {font-size:clamp(23px,1.95vw,28px); letter-spacing:-.035em}
+.project p {margin:10px 0 20px; color:var(--muted)}
+.project .links {margin-top:auto; font-size:14px; gap:12px 18px}
+.directory {border-top:2px solid var(--ink)}
+.directory article {display:grid; grid-template-columns:1.05fr 2fr auto; align-items:center; gap:4%; padding:20px 0; border-bottom:1px solid var(--line)}
+.directory h3 {font-size:18px}
 .directory p {color:var(--muted)}
 .directory .links {font-size:14px}
-footer {border-top:1px solid var(--line); margin-top:56px; padding:28px 0 42px; color:var(--muted)}
-footer p {max-width:70ch}
-@media(max-width:900px){
- .feature,.intro {grid-template-columns:1fr; gap:26px}
- .feature h2, .feature .story, .intro>p {max-width:58ch}
- .work {grid-template-columns:1fr; gap:0}
- .project {border-bottom:1px solid var(--line); padding:24px 0}
- .directory article {grid-template-columns:1fr; gap:10px}
+footer {margin-top:32px; padding:20px 0 40px; color:var(--muted); font-size:14px}
+footer p {max-width:65ch}
+@media (prefers-reduced-motion:no-preference) {
+  .scale span {transition:width .36s ease,background .24s}
+  .preview,.button {transition:transform .2s,box-shadow .2s}
+  .preview:hover,.button:hover {transform:translateY(-3px); box-shadow:0 8px 24px #141b4714}
 }
-@media(max-width:600px){
- .bar, nav {gap:14px}
- .bar {padding:16px 0}
- .feature {padding:24px 18px}
- .feature .links {gap:16px}
- .readout {padding:18px}
- .signal small {font-size:12px}
- .section-head {padding:42px 0 18px}
- .intro {gap:16px}
- footer {margin-top:36px}
+@media(max-width:960px) {
+  .feature {grid-template-columns:minmax(0,1fr); gap:26px}
+  .work {grid-template-columns:1fr; gap:24px}
+  .project {display:grid; grid-template-columns:41% 1fr; column-gap:4%; align-items:center; border-bottom:1px solid var(--line); padding-bottom:24px}
+  .preview {grid-row:span 3; margin-bottom:0}
+  .project p {margin:8px 0 14px}
+  .directory article {grid-template-columns:1fr auto; gap:6px 14px}
+  .directory p {grid-row:2}
+  .directory .links {grid-row:1/3; grid-column:2}
+}
+@media(max-width:760px) {
+  .bar,.bar nav {gap:16px}
+  .intro {grid-template-columns:1fr; gap:20px; padding:36px 0 24px}
+  .intro h1 {font-size:clamp(32px,9.72vw,60px)}
+  .lead {margin:12px 0 20px}
+  .diagram {width:min(80%,310px); justify-self:center}
+  .intro .kicker {font-size:12px; margin-bottom:12px}
+}
+@media(max-width:650px) {
+  .bar {padding:12px 0 16px; gap:8px; font-size:14px}
+  .bar nav {width:100%; justify-content:space-between; gap:8px}
+  .brand {font-size:16px; gap:7px}
+  .brand img {height:30px; width:30px}
+  .mast .contact {border:0; color:var(--mint); padding:0}
+  .links {font-size:14px; gap:16px}
+  .button {padding:13px 15px}
+  .feature {--pad:20px; border-radius:18px; gap:20px}
+  .feature h2 {font-size:clamp(27px,7.2vw,38px)}
+  .readout {padding:16px; margin:0 -8px}
+  .switch button {font-size:13px}
+  .project {display:flex; align-items:stretch}
+  .preview {margin-bottom:16px}
+  .directory article {grid-template-columns:1fr; gap:9px}
+  .directory .links {grid-row:3; grid-column:1}
+  .section-head {padding:40px 0 20px}
+  footer {margin-top:16px}
+}
+@media(max-width:365px) {
+  .bar nav {font-size:13px}
+  .feature {--pad:16px}
+  .readout small {font-size:12px}
+  .intro .links {gap:12px; font-size:13px}
+  .button {padding:13px 12px}
 }

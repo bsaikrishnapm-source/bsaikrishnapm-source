@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="252" viewBox="0 0 560 252" role="img" aria-labelledby="title desc">
+  <title id="title">Enterprise Roadmap</title>
+  <desc id="desc">Simulated allocation of twelve team-weeks. Audit takes three, recovery four and routing four, with one in reserve.</desc>
+  <rect width="560" height="252" fill="#ffede4" rx="20"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#0a1531">
+    <text x="32" y="59" font-weight="700" font-size="35" letter-spacing="-1.4">Enterprise Roadmap</text>
+    <circle cx="507" cy="48" r="23" fill="#ad4523"/>
+    <path d="M499 56l16-16m-16 0h16v16" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 87h496" stroke="#ad4523" opacity=".2"/>
+    <g>
+      <rect x="32" y="121" width="34" height="43" rx="6" fill="#9a3821"/>
+      <rect x="74" y="121" width="34" height="43" rx="6" fill="#9a3821"/>
+      <rect x="116" y="121" width="34" height="43" rx="6" fill="#9a3821"/>
+      <rect x="158" y="121" width="34" height="43" rx="6" fill="#dc6341"/>
+      <rect x="200" y="121" width="34" height="43" rx="6" fill="#dc6341"/>
+      <rect x="242" y="121" width="34" height="43" rx="6" fill="#dc6341"/>
+      <rect x="284" y="121" width="34" height="43" rx="6" fill="#dc6341"/>
+      <rect x="326" y="121" width="34" height="43" rx="6" fill="#ff9f65"/>
+      <rect x="368" y="121" width="34" height="43" rx="6" fill="#ff9f65"/>
+      <rect x="410" y="121" width="34" height="43" rx="6" fill="#ff9f65"/>
+      <rect x="452" y="121" width="34" height="43" rx="6" fill="#ff9f65"/>
+      <rect x="494" y="121" width="34" height="43" rx="6" fill="none" stroke="#98391f" stroke-width="2" stroke-dasharray="5 4"/>
+    </g>
+    <text x="32" y="215" font-size="26" fill="#7e311f"><tspan font-weight="bold">11 of 12</tspan> team-weeks allocated</text>
+  </g>
+</svg>

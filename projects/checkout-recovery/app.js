@@ -7,6 +7,9 @@ const rate = (count, size) => (count * 100 / size).toFixed(1) + '%';
 const interval = metric => pp(metric.low) + ' to ' + pp(metric.high);
 const radios = [...document.querySelectorAll('input[name=case]')];
 let result;
+const requested = new URLSearchParams(window.location.search).get("scenario");
+const initial = radios.find(input => input.value === requested);
+if (initial) initial.checked = true;
 
 function update() {
   const scenario = radios.find(input => input.checked).value;

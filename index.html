@@ -4,66 +4,84 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Sai Krishna Banda · Product Manager</title>
-  <meta name="description" content="Product management case studies by Sai Krishna Banda. Explore payment recovery, API platforms and AI products through working demos, launch memos and reproducible analysis.">
+  <meta name="description" content="Explore ten working product demos by Sai Krishna Banda, from recovering a declined payment to evaluating a support agent. Review the metrics and change the assumptions.">
+  <meta name="theme-color" content="#0a1531">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/portfolio.css">
+  <script defer src="projects/checkout-recovery/model.js"></script>
+  <script defer src="assets/portfolio.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to work</a>
-<header class="bar">
-  <a class="brand" href="./"><b aria-hidden="true">SB</b> Sai Krishna Banda</a>
-  <nav aria-label="Primary">
-    <a href="#work">Case studies</a>
-    <a href="https://github.com/bsaikrishnapm-source">GitHub</a>
-    <a href="https://www.linkedin.com/in/saibanda">LinkedIn</a>
-    <a href="mailto:bsaikrishna.pm@gmail.com">Email ↗</a>
-  </nav>
+<a class="skip" href="#checkout">Skip to work</a>
+<header class="mast" id="top">
+  <div class="bar">
+    <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="38" height="38">Product portfolio</a>
+    <nav aria-label="Primary">
+      <a href="#work">Projects</a>
+      <a href="https://github.com/bsaikrishnapm-source">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/saibanda">LinkedIn ↗</a>
+      <a class="contact" href="mailto:bsaikrishna.pm@gmail.com">Email me</a>
+    </nav>
+  </div>
+  <div class="intro">
+    <div>
+      <p class="kicker">Product Manager</p>
+      <h1>Sai Krishna Banda</h1>
+      <p class="lead">I design payment flows, partner APIs and AI tools. These ten working demos show how I decide what’s ready to ship.</p>
+      <div class="links">
+        <a class="button" href="#checkout">Explore my work ↓</a>
+        <a href="https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/blob/main/REVIEWER_GUIDE.md">Five-minute guide ↗</a>
+      </div>
+    </div>
+    <div class="diagram" aria-hidden="true"><img src="assets/profile.svg" width="1320" height="376" alt=""></div>
+  </div>
 </header>
 <main id="main">
-  <section class="intro">
-    <div><p class="kicker">Product manager</p><h1>Sai Krishna Banda</h1></div>
-    <p>I work on payments, API integrations and AI products. I build prototypes to see where customers get stuck and what would change a launch decision.</p>
-  </section>
-  <section class="feature" aria-labelledby="featured">
+  <section class="feature" id="checkout" aria-labelledby="featured">
     <div>
-      <p class="kicker">Featured case / Payments &amp; growth</p>
-      <h2 id="featured">More checkouts succeed. Should we launch?</h2>
-      <p class="story">After a card decline, a new checkout flow helps customers switch payment methods. More orders go through, but more people ask for help. I’d pause the rollout.</p>
-      <div class="links"><a class="button" href="projects/checkout-recovery/index.html">Explore the experiment →</a>
-      <a href="https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/tree/main/projects/checkout-recovery">Read the decision</a></div>
+      <p class="kicker">Featured case &nbsp; / &nbsp; Payments</p>
+      <h2 id="featured">300 more paid orders.<br>Would I launch?</h2>
+      <p class="story">A subscriber’s card gets declined. What if they could switch cards without starting over? In both simulations, recovery rises from 18% to 21%. The decision depends on how many people need help.</p>
+      <div class="links"><a class="button" id="experiment" href="projects/checkout-recovery/index.html">Open experiment →</a>
+        <a href="https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/blob/main/projects/checkout-recovery">Decision memo ↗</a></div>
     </div>
-    <figure class="readout">
-      <figcaption>Recovery within 24 hours <span class="flag">Hold and revise</span></figcaption>
-      <div class="row">Current checkout <strong>18.0%</strong></div>
-      <div class="track" aria-hidden="true"><span class="control" style="width:72%"></span></div>
-      <div class="row">New checkout <strong>21.0%</strong></div>
-      <div class="track" aria-hidden="true"><span style="width:84%"></span></div>
-      <div class="signal">
-        <div><b>+300</b><small>paying customers</small></div>
-        <div><b>+90</b><small>customers seeking help</small></div>
+    <div class="readout">
+      <div class="switch" role="group" aria-label="Compare support demand" hidden>
+        <button type="button" data-case="friction" aria-pressed="true">More questions</button>
+        <button type="button" data-case="clear" aria-pressed="false">Fewer questions</button>
+      </div>
+      <div role="status" aria-atomic="true">
+        <div class="row"><h3>Extra customers seeking help</h3><strong id="demand">+90</strong></div>
+        <div class="scale" aria-hidden="true"><span id="bar"></span></div>
+        <div class="row axis" aria-hidden="true"><span>0</span><b>Capacity +50</b><span>+100</span></div>
+        <div class="decision">
+          <p id="call">Hold and revise</p>
+          <p id="why">Demand exceeds capacity by 40 customers. I’d test clearer payment status before expanding.</p>
+        </div>
       </div>
       <small>Simulated A/B test · 10,000 accounts per group</small>
-    </figure>
+    </div>
   </section>
   <section id="work" aria-labelledby="selected">
-    <div class="section-head"><h2 id="selected">Selected work</h2><span class="fine">Independent projects with synthetic data</span></div>
+    <div class="section-head"><h2 id="selected">Selected work</h2><span class="fine">Interactive demos with synthetic data</span></div>
     <div class="work">
       <article class="project">
-        <p class="kicker">Delivery / Project Sentinel</p>
+        <a class="preview" href="projects/project-sentinel/static/index.html"><img width="560" height="252" src="assets/sentinel.svg" alt="Open Project Sentinel. Progress is 35.5% against a 69.9% plan."></a>
         <h3>When did the plan slip?</h3>
-        <p>Atlas is 34.4 percentage points behind its original plan. Trace the gap to an owner and see why acknowledging an alert keeps it open.</p>
-        <div class="links"><a href="projects/project-sentinel/static/">Try Sentinel →</a><a href="https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/blob/main/projects/project-sentinel/PRODUCT.md">Product brief</a></div>
+        <p>A project falls 34.4 percentage points behind. I kept the original commitment visible so a revised date can’t hide the delay.</p>
+        <div class="links"><a href="projects/project-sentinel/static/index.html">Try Sentinel →</a><a href="https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/blob/main/projects/project-sentinel/PRODUCT.md">Product brief ↗</a></div>
       </article>
       <article class="project">
-        <p class="kicker">AI evaluation / AgentTrace</p>
-        <h3>Who lost out when the agent got faster?</h3>
-        <p>Billing success falls to 75% in the sample. Inspect a refund without approval and compare the release against a safer candidate.</p>
-        <div class="links"><a href="projects/agenttrace/">Review traces →</a><a href="https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/blob/main/projects/agenttrace/PRODUCT.md">Release criteria</a></div>
+        <a class="preview" href="projects/agenttrace/index.html"><img width="560" height="252" src="assets/agenttrace.svg" alt="Open AgentTrace. Six of eight billing tasks passed."></a>
+        <h3>Is a faster agent safer?</h3>
+        <p>The new agent responds faster but issues a refund without approval. I’d block the release and replay the failed billing tasks.</p>
+        <div class="links"><a href="projects/agenttrace/index.html">Review traces →</a><a href="https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/blob/main/projects/agenttrace/PRODUCT.md">Release criteria ↗</a></div>
       </article>
       <article class="project">
-        <p class="kicker">Platforms / API launch</p>
+        <a class="preview" href="projects/api-launch-readiness/demo/index.html"><img width="560" height="252" src="assets/platform.svg" alt="Open API Launch Readiness. A 90% score supports only a pilot."></a>
         <h3>Is 90% ready enough?</h3>
-        <p>A partner can pilot an API while the quickstart is unfinished. Remove the access test evidence and see why the same pilot must stop.</p>
-        <div class="links"><a href="projects/api-launch-readiness/demo/">Test the gates →</a><a href="https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/blob/main/projects/api-launch-readiness/DECISIONS.md">Decision log</a></div>
+        <p>I’d let a partner pilot an API with unfinished documentation. Remove the evidence for access checks and even the pilot has to wait.</p>
+        <div class="links"><a href="projects/api-launch-readiness/demo/index.html">Test the gates →</a><a href="https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/blob/main/projects/api-launch-readiness/DECISIONS.md">Decision log ↗</a></div>
       </article>
     </div>
   </section>
@@ -91,8 +109,9 @@
     </div>
   </section>
 </main>
-<footer><p>Independent, AI-assisted work. All examples use synthetic records. The results illustrate product decisions and make no claims about customer impact.</p>
-  <div class="links"><a href="mailto:bsaikrishna.pm@gmail.com">Email Sai</a><a href="https://www.linkedin.com/in/saibanda">LinkedIn ↗</a></div>
+<footer>
+  <p>Independent, AI-assisted projects by Sai Krishna Banda. All results use synthetic data.</p>
+  <div class="links"><a href="mailto:bsaikrishna.pm@gmail.com">Email Sai</a><a href="https://www.linkedin.com/in/saibanda">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div>
 </footer>
 </body>
 </html>

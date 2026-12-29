@@ -17,7 +17,7 @@ async function download(page, selector, name) {
 }
 
 async function checkLayout(page, name) {
-  for (const width of [1440, 768, 390, 320]) {
+  for (const width of [1440, 1024, 960, 768, 650, 390, 320]) {
     await page.setViewportSize({ width, height: 950 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       name + ' overflows at ' + width);
@@ -40,7 +40,23 @@ async function run() {
     await page.goto(url('.'));
     assert.equal(await page.locator('h1').count(), 1);
     assert.equal(await page.locator('.directory article').count(), 6);
+    assert.equal(await page.locator('.preview').count(), 3);
+    assert.ok(await page.locator('img').evaluateAll(images =>
+      images.every(img => img.complete && img.naturalWidth > 0)));
     await checkLayout(page, 'portfolio');
+    assert.equal(await content('#demand'), '+90');
+    assert.equal(await content('#call'), 'Hold and revise');
+    await page.focus('[data-case="clear"]');
+    await page.keyboard.press('Enter');
+    assert.equal(await content('#demand'), '+10');
+    assert.equal(await content('#call'), 'Review a limited rollout');
+    assert.equal(await page.getAttribute('[data-case="clear"]', 'aria-pressed'), 'true');
+    await page.click('.feature .button');
+    assert.equal(await content('#decision'), 'Review a limited rollout');
+    assert.ok(await page.isChecked('[value="clear"]'));
+    await page.goto(url('.'));
+    await page.click('[data-case="clear"]');
+    await page.click('[data-case="friction"]');
     await page.click('.feature .button');
     assert.equal(await content('#decision'), 'Hold and revise');
     assert.equal(await content('#net'), '$3,150');

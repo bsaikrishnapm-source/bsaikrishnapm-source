@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="252" viewBox="0 0 560 252" role="img" aria-labelledby="title desc">
+  <title id="title">AgentTrace</title>
+  <desc id="desc">Simulated support agent evaluation. Six of eight billing tasks succeeded. Two failed.</desc>
+  <rect width="560" height="252" fill="#f1eaff" rx="20"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#0a1531">
+    <text x="32" y="59" font-weight="700" font-size="35" letter-spacing="-1.4">AgentTrace</text>
+    <circle cx="507" cy="48" r="23" fill="#6541b7"/>
+    <path d="M499 56l16-16m-16 0h16v16" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 87h496" stroke="#6541b7" opacity=".2"/>
+    <text x="31" y="166" font-size="62" font-weight="700" letter-spacing="-2" fill="#5932ab">6 / 8</text>
+    <text x="33" y="211" font-size="25" fill="#503d75">Billing tasks passed</text>
+    <g fill="#7453c5">
+      <circle cx="349" cy="137" r="20"/>
+      <circle cx="400" cy="137" r="20"/>
+      <circle cx="451" cy="137" r="20"/>
+      <circle cx="502" cy="137" r="20"/>
+      <circle cx="349" cy="191" r="20"/>
+      <circle cx="400" cy="191" r="20"/>
+      <circle cx="451" cy="191" r="20" fill="#ffcfcb"/>
+      <circle cx="502" cy="191" r="20" fill="#ffcfcb"/>
+    </g>
+    <g stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+      <path d="M341 137l6 6 11-12"/>
+      <path d="M392 137l6 6 11-12"/>
+      <path d="M443 137l6 6 11-12"/>
+      <path d="M494 137l6 6 11-12"/>
+      <path d="M341 191l6 6 11-12"/>
+      <path d="M392 191l6 6 11-12"/>
+      <path stroke="#a4304d" d="M445 185l12 12m-12 0 12-12m39 0 12 12m-12 0 12-12"/>
+    </g>
+  </g>
+</svg>

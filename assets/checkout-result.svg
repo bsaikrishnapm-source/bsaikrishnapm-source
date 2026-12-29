@@ -1,39 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="244" viewBox="0 0 960 244" role="img" aria-labelledby="title desc">
-  <title id="title">Checkout recovery experiment with synthetic data</title>
-  <desc id="desc">Recovery rose by 3.00 percentage points. Support rose by 0.90 points, above the 0.50 point limit. Both estimates have approximate 95 percent intervals.</desc>
-  <rect width="960" height="244" rx="14" fill="#102f34"/>
-  <g font-family="Arial, Helvetica, sans-serif" fill="#f8fbf5">
-    <text x="32" y="39" font-size="17" font-weight="bold">Checkout recovery</text>
-    <text x="928" y="39" text-anchor="end" fill="#c1d8d2" font-size="16">Simulated A/B test · 10,000 accounts per group</text>
-    <path stroke="#3b5659" d="M32 59H928"/>
-    <g font-size="19" font-weight="bold">
-      <text x="32" y="103">Paid within 24 hours</text>
-      <text x="32" y="181">Sought payment help</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="244" viewBox="0 0 1100 244" role="img" aria-labelledby="title desc">
+  <title id="title">Checkout recovery · Simulated A/B test</title>
+  <desc id="desc">Of 10,000 accounts in each group, 1,800 paid in the original flow and 2,100 paid after the change. Support demand rose by 90 accounts, exceeding the budget of 50.</desc>
+  <rect width="1100" height="244" fill="#0a1531" rx="22"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#fff">
+    <path d="M533 34V210" stroke="#344563" stroke-width="2"/>
+    <g font-size="26" font-weight="bold">
+      <text x="40" y="58">Paid within 24 hours</text>
+      <text x="577" y="58">Extra customers seeking help</text>
     </g>
-    <g font-size="17" fill="#c1d8d2">
-      <text x="32" y="129">18.0% → 21.0%</text>
-      <text x="32" y="207">1.2% → 2.1%</text>
+    <g font-size="24" fill="#d2dffe">
+      <text x="40" y="125">Original</text>
+      <text x="40" y="194">New flow</text>
+      <text x="577" y="125">Capacity</text>
+      <text x="577" y="194">Demand</text>
     </g>
-    <!-- Common scale, x = 278 + 110 * change in percentage points. -->
-    <path stroke="#456066" d="M278 105H773M278 182H773"/>
-    <path stroke="#6c8b8b" d="M278 83V203"/>
-    <g stroke="#a9e8c3" stroke-width="4" stroke-linecap="round">
-      <path d="M487 105H729M487 96V114M729 96V114"/>
-      <circle cx="608" cy="105" r="8" fill="#a9e8c3"/>
+    <!-- 11 pixels per recovery point on the left, 3 pixels per account on the right. -->
+    <g fill="#92acff">
+      <rect x="171" y="102" width="198" height="26" rx="5"/>
+      <rect x="707" y="102" width="150" height="26" rx="5"/>
     </g>
-    <g stroke="#ffb58e" stroke-width="4" stroke-linecap="round">
-      <path d="M338.5 182H415.5M338.5 173V191M415.5 173V191"/>
-      <circle cx="377" cy="182" r="8" fill="#ffb58e"/>
-    </g>
-    <path stroke="#f7dfb9" stroke-width="2" stroke-dasharray="4 4" d="M333 152V205"/>
-    <text x="333" y="145" fill="#f7dfb9" font-size="15" text-anchor="middle">Limit +0.50</text>
-    <g text-anchor="end" font-size="25" font-weight="bold">
-      <text x="928" y="113" fill="#a9e8c3">+3.00 pp</text>
-      <text x="928" y="190" fill="#ffb58e">+0.90 pp</text>
-    </g>
-    <g fill="#c1d8d2" font-size="14">
-      <text x="278" y="225">0</text>
-      <text x="928" y="225" text-anchor="end">Change in percentage points (pp) with 95% intervals</text>
+    <rect x="171" y="171" width="231" height="26" rx="5" fill="#79f4d7"/>
+    <rect x="707" y="171" width="270" height="26" rx="5" fill="#ffb384"/>
+    <path d="M857 134V210" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>
+    <g text-anchor="end" font-size="32" font-weight="700">
+      <text x="492" y="126">18%</text><text x="492" y="195" fill="#79f4d7">21%</text>
+      <text x="1058" y="126">50</text><text x="1058" y="195" fill="#ffb384">90</text>
     </g>
   </g>
 </svg>

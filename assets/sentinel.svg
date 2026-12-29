@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="252" viewBox="0 0 560 252" role="img" aria-labelledby="title desc">
+  <title id="title">Project Sentinel</title>
+  <desc id="desc">Simulated Atlas delivery. At review, 35.5 percent of the original work is complete, against 69.9 percent planned.</desc>
+  <rect width="560" height="252" fill="#e9eeff" rx="20"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#0a1531">
+    <text x="32" y="59" font-weight="700" font-size="35" letter-spacing="-1.4">Project Sentinel</text>
+    <circle cx="507" cy="48" r="23" fill="#384dcc"/>
+    <path d="M499 56l16-16m-16 0h16v16" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 87h496" stroke="#384dcc" opacity=".2"/>
+    <g font-size="24" fill="#304787">
+      <text x="32" y="147">Plan</text><text x="32" y="211">Actual</text>
+    </g>
+    <g fill="#d2ddfc">
+      <rect x="136" y="125" width="282" height="26" rx="6"/>
+      <rect x="136" y="189" width="282" height="26" rx="6"/>
+    </g>
+    <rect x="136" y="125" width="197.118" height="26" rx="6" fill="#8ba7f8"/>
+    <rect x="136" y="189" width="100.11" height="26" rx="6" fill="#384dcc"/>
+    <g text-anchor="end" font-size="30" font-weight="bold"><text x="528" y="149">69.9%</text><text x="528" y="213">35.5%</text></g>
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1320" height="376" viewBox="0 0 1320 376" role="img" aria-labelledby="title description">
+  <title id="title">Sai Krishna Banda · Product Manager</title>
+  <desc id="description">Payments, API platforms and AI. An exploded diagram connects a payment card to its underlying platform and decision checks.</desc>
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="#254cac"/><stop offset=".55" stop-color="#172f6f"/><stop offset="1" stop-color="#0a1531"/>
+    </radialGradient>
+    <linearGradient id="core" x2="1" y2=".5">
+      <stop stop-color="#456aff"/><stop offset=".53" stop-color="#303dd7"/><stop offset="1" stop-color="#101b69"/>
+    </linearGradient>
+    <linearGradient id="floor" x2=".85" y2=".65">
+      <stop stop-color="#162e82"/><stop offset="1" stop-color="#0b1644"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1=".02" x2=".96" y2=".66">
+      <stop stop-color="#cefcff"/><stop offset=".41" stop-color="#73e9f2"/><stop offset="1" stop-color="#7190ff"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#92effa"/><stop offset=".59" stop-color="#5755ee"/><stop offset="1" stop-color="#171f76"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 0 80 40M0 40 80 0" fill="none" stroke="#87adff" stroke-width=".85" opacity=".32"/>
+      <circle cx="40" cy="20" r="1.5" fill="#b1dcff"/>
+    </pattern>
+    <path id="card" d="M-161-10 -33-74 Q-16-82 1-74 L161 6 Q177 14 161 22 L33 86 Q16 94 -1 86 L-161 6 Q-177-2 -161-10Z"/>
+    <g id="end">
+      <circle r="10" fill="#3fdffc" opacity=".14"/><circle r="4" fill="#95fff4"/>
+    </g>
+  </defs>
+  <rect width="1320" height="376" rx="24" fill="#0a1531"/>
+  <g transform="translate(1000 182)">
+    <ellipse rx="320" ry="182" fill="url(#light)"/>
+    <path fill="url(#grid)" opacity=".5" d="M-300 0 0-150 300 0 0 150Z"/>
+    <g fill="none" stroke="#709afe" stroke-width="1.7">
+      <path d="M-98-34-202-86h-51M119-20l97-49h45M-120 8l-76 38h-78M125 28l68 34h61M-84 92l-55 28h-77M109 73l81 41h41"/>
+      <path stroke="#7ce9ff" d="M-98-15-189-61h-29m342 60 84-42h27M-104 32l-76 38h-64M130 15l52 26h52"/>
+    </g>
+    <use xlink:href="#end" x="-253" y="-86"/><use xlink:href="#end" x="261" y="-69"/>
+    <use xlink:href="#end" x="-274" y="46"/><use xlink:href="#end" x="254" y="62"/>
+    <use xlink:href="#end" x="-216" y="120"/><use xlink:href="#end" x="231" y="114"/>
+    <g stroke-linejoin="round">
+      <use xlink:href="#card" y="70" fill="#0a1033" stroke="#5874de" stroke-width="2"/>
+      <use xlink:href="#card" y="62" fill="url(#floor)" stroke="#719dff" stroke-width="2.6"/>
+      <path d="M-145 59 16 139 144 75M-142 59l113-57" stroke="#5e74eb" stroke-dasharray="4 5" fill="none"/>
+      <path d="M-113 52v26m233-15v21M16 96v34" stroke="#91dbff" stroke-width="2" stroke-dasharray="4 4"/>
+      <use xlink:href="#end" x="16" y="130"/>
+      <use xlink:href="#card" y="16" fill="#1e269c" stroke="#5661fc" stroke-width="3"/>
+      <use xlink:href="#card" y="8" fill="url(#core)" stroke="#a2bbff" stroke-width="2"/>
+      <path d="M-120 14-4 72q19 9 39 0l88-44M-97 6-12 48Q5 57 23 48l68-34" stroke="#82b3ff" stroke-width="1.6" fill="none"/>
+      <g fill="#94f6ff">
+        <ellipse cx="-58" cy="45" rx="7" ry="4"/><ellipse cx="16" cy="76" rx="8" ry="4"/><ellipse cx="90" cy="44" rx="7" ry="4"/>
+      </g>
+      <use xlink:href="#card" y="-46" fill="url(#edge)" stroke="#6075ff" stroke-width="2"/>
+      <use xlink:href="#card" y="-53" fill="url(#face)" stroke="#cdffff" stroke-width="2.4"/>
+      <g transform="matrix(1 .5 -1 .5 -16 -132)" fill="#132f68">
+        <rect x="23" y="24" width="36" height="27" rx="6"/>
+        <path stroke="#a0ffff" stroke-width="1.7" d="M23 32h11v10H23m36-10H48v10h11M41 24v27" fill="none"/>
+        <path d="M23 88h22m12 0h22m12 0h22m12 0h22M23 110h43" stroke="#1e447e" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M122 30q8 7 0 14m7-19q13 12 0 24m7-29q18 17 0 34" stroke="#153973" stroke-width="3.7" fill="none" stroke-linecap="round"/>
+        <circle cx="144" cy="112" r="11"/><circle cx="157" cy="112" r="11" fill="#f4ffff" opacity=".86"/>
+      </g>
+    </g>
+    <g transform="translate(133 -64)">
+      <circle r="39" fill="#0a143c" opacity=".48" cy="7"/>
+      <circle r="36" fill="#8bffe0" stroke="#dcfff8" stroke-width="2.5"/>
+      <path d="m-15 0 10 10 21-22" fill="none" stroke="#092f51" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <path d="M66 91h48" stroke="#81ffe2" stroke-width="5"/>
+    <text x="134" y="100" font-size="24" font-weight="700" letter-spacing="4" fill="#89ffe5">PRODUCT MANAGER</text>
+    <text x="62" y="208" font-weight="700" font-size="77" letter-spacing="-3.4" fill="#fff">Sai Krishna Banda</text>
+    <text x="65" y="284" font-size="34" letter-spacing=".3" fill="#d0ddff">Payments<tspan fill="#86fbe3">&#xA0;·&#xA0;</tspan>API platforms<tspan fill="#86fbe3">&#xA0;·&#xA0;</tspan>AI</text>
+  </g>
+</svg>
