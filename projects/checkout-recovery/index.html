@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkout recovery · A payments experiment by Sai Krishna Banda</title>
+  <meta name="description" content="Explore a synthetic payment recovery experiment. Compare conversion, support demand and contribution to decide whether to expand a checkout change.">
+  <link rel="stylesheet" href="../../assets/portfolio.css">
+  <link rel="stylesheet" href="experiment.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the experiment</a>
+<header class="bar">
+  <a class="brand" href="../../"><b aria-hidden="true">SB</b> Sai Krishna Banda</a>
+  <nav aria-label="Project">
+    <a href="../../">← Portfolio</a>
+    <a href="https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/blob/main/projects/checkout-recovery/PRFAQ.md">PR/FAQ</a>
+    <a href="https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/tree/main/projects/checkout-recovery">Decision memo ↗</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="case-head">
+    <p class="kicker">Payments / Synthetic A/B test</p>
+    <h1>Recovering a declined payment</h1>
+    <p>A customer’s card is declined while buying a digital subscription. Should we let them switch cards without starting over? Compare four possible outcomes before deciding whether to expand the new flow.</p>
+  </section>
+  <noscript>Enable JavaScript to explore the scenarios, or read the decision memo above.</noscript>
+  <div class="layout">
+    <section class="controls" aria-labelledby="scenario-heading">
+      <h2 id="scenario-heading">Change the outcome</h2>
+      <fieldset>
+        <legend>Simulated results</legend>
+        <label><input type="radio" name="case" value="friction" checked> More support requests</label>
+        <label><input type="radio" name="case" value="clear"> Fewer questions, same lift</label>
+        <label><input type="radio" name="case" value="weak"> Weak recovery signal</label>
+        <label><input type="radio" name="case" value="double"> One duplicate charge</label>
+      </fieldset>
+      <h3>Unit economics</h3>
+      <label for="value">Contribution per paid order <output id="order" for="value"></output></label>
+      <input type="range" id="value" min="0" max="30" value="12" step="1">
+      <label for="cost">Cost per account seeking help <output id="help" for="cost"></output></label>
+      <input type="range" id="cost" min="0" max="30" value="5" step="1">
+      <button type="button" id="reset">Reset assumptions</button>
+    </section>
+    <div class="results">
+      <section class="verdict" role="status" aria-atomic="true">
+        <p class="kicker">Recommendation</p>
+        <h2 id="decision"></h2>
+        <p id="reason"></p>
+      </section>
+      <section aria-labelledby="observations">
+        <div class="row"><h3 id="observations">What changed?</h3><small>10,000 accounts in each group</small></div>
+        <div class="metrics">
+          <article><h4>Paid within 24 hours</h4><strong id="lift"></strong><small id="orders"></small></article>
+          <article><h4>Sought help within 7 days</h4><strong id="demand"></strong><small id="requests"></small></article>
+          <article><h4>Net incremental contribution</h4><strong id="net"></strong><small id="math"></small></article>
+        </div>
+        <div class="compare">
+          <table>
+            <caption>Outcomes by group</caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Current</th><th scope="col">New</th><th scope="col">95% interval for change</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Recovery</th><td id="rec-a"></td><td id="rec-b"></td><td id="rec-ci"></td></tr>
+              <tr><th scope="row">Support</th><td id="sup-a"></td><td id="sup-b"></td><td id="sup-ci"></td></tr>
+              <tr><th scope="row">Duplicate charges</th><td>0</td><td id="dupes"></td><td>Stop on first case</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <small>pp = percentage points. The intervals use a two-sample normal approximation. Duplicate charges are counts.</small>
+      </section>
+      <section class="rules" aria-labelledby="criteria">
+        <h3 id="criteria">Rollout criteria</h3>
+        <ul id="checks"></ul>
+        <button class="button" type="button" id="export">Download decision memo ↓</button>
+      </section>
+    </div>
+  </div>
+  <section class="flow">
+    <p class="kicker">Proposed customer experience</p>
+    <h2>What would the customer see?</h2>
+    <p>Only offer another payment when the first attempt has definitively failed. During an uncertain payment, the priority is to prevent a second charge.</p>
+    <div class="examples">
+      <article><h3>Confirmed decline</h3><p>“Your payment didn’t go through. Your selection is saved. Choose another card to continue.”</p><b>Choose another card</b></article>
+      <article><h3>Payment still pending</h3><p>“We’re checking your payment. Please don’t try again yet. You can check the status here.”</p><b>Check payment status</b></article>
+      <article><h3>Payment confirmed</h3><p>“Your subscription is active. You can find the payment details in your receipt.”</p><b>View receipt</b></article>
+    </div>
+    <a href="https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/blob/main/projects/checkout-recovery/EXPERIMENT.md">Read the experiment design and rollout plan ↗</a>
+  </section>
+</main>
+<footer><p>Fictional subscription service. All outcomes and costs are illustrative. No customer data, payment processor or live experiment is involved.</p><a href="../../">Back to the portfolio ↑</a></footer>
+</body>
+</html>

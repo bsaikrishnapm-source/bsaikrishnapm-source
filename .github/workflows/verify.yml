@@ -21,3 +21,27 @@ jobs:
           node-version: '22'
       - name: Run engine, HTTP and CLI checks
         run: python scripts/verify.py
+  browser:
+    name: Browser workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare browser tests
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          echo "BROWSER_EXECUTABLE=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Check portfolio, checkout and API launch
+        run: node scripts/browser.cjs
+      - name: Check AgentTrace
+        run: node projects/agenttrace/tests/browser.cjs
+      - name: Check Project Sentinel
+        run: node projects/project-sentinel/tests/browser.cjs

@@ -6,7 +6,7 @@ const {pathToFileURL}=require('node:url');
 const sample=require('../sample');
 (async()=>{
  require('node:fs').mkdirSync(path.resolve(__dirname,'../assets'),{recursive:true});
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE});
  try{
  const page=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);

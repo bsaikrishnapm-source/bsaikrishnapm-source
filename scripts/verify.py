@@ -21,6 +21,10 @@ def main():
         print("Node.js 20+ is required.", file=sys.stderr)
         return 1
     checks = [
+        ("Checkout event aggregation", "projects/checkout-recovery",
+         [sys.executable, "-B", "-m", "unittest", "-v"], 0, None),
+        ("Checkout recovery experiment", "projects/checkout-recovery",
+         [node, "--test", "test_model.cjs"], 0, None),
         ("Sentinel Python and HTTP tests", "projects/project-sentinel",
          [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], 0, None),
         ("Sentinel browser demo parity with Python", "projects/project-sentinel",
