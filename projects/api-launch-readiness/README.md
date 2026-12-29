@@ -1,12 +1,8 @@
-# API Launch Readiness Console
+# API Launch Readiness
 
-### Can this integration ship safely—and who owns the remaining gaps?
+[**Open the console**](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/api-launch-readiness/demo/) · [Product brief](PRODUCT.md) · [Decision log](DECISIONS.md) · [Tests](VALIDATION.md)
 
-**[▶ Open the live console](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/api-launch-readiness/demo/)** · runs in your browser · no install, login or API key · synthetic data
-
-A platform PM has seven reported release gates and a deadline. A readiness average looks reassuring, but a failed tenant-isolation check and an untested rollback must stop the launch. This prototype makes that decision explicit.
-
-**Independent portfolio case study by Sai Krishna Banda. All scenarios and evidence are synthetic.**
+**A pilot can proceed with a documentation gap. A missing access check must stop it.** A platform PM needs to distinguish these cases even when several teams report that their part is ready. The console uses seven synthetic release checks to show the effect of a missing prerequisite.
 
 ## The product decision
 
@@ -22,21 +18,13 @@ Readiness is a weighted checklist score, **not a probability of success or a ris
 
 ## Try it in two minutes
 
-1. **[Open the live console](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/api-launch-readiness/demo/)** (hosted on GitHub Pages).
-2. Offline alternative: download this repository using **Code → Download ZIP**, extract it and open `projects/api-launch-readiness/demo/index.html` (keep its neighboring files together).
-3. Load **Pilot candidate**, then raise minimum readiness to **95**. The recommendation changes to HOLD.
-4. Load **Ready for review** and delete the access-check evidence note. Observe the critical blocker and dependent pilot gate.
-5. Export the decision CSV to inspect every gate and its rationale.
+1. Load **Pilot candidate**, then raise minimum readiness to **95**. The recommendation changes to HOLD.
+2. Load **Ready for review** and delete the access-check evidence note. Observe the critical blocker and dependent pilot gate.
+3. Export the decision CSV to inspect every gate and its rationale.
 
-No dependencies, server, API keys, or account are required for the demo. The live console is a static GitHub Pages site; nothing is sent to a server. Edits reset on reload or scenario change.
+The demo runs in your browser. Edits reset on reload or scenario change. For offline use, open `projects/api-launch-readiness/demo/index.html` in the extracted repository.
 
-## Product artifacts
-
-- [Product brief](PRODUCT.md): user problem, scope, acceptance criteria, and proposed measurement.
-- [Decision log](DECISIONS.md): rationale and rejected alternatives.
-- [Validation](VALIDATION.md): completed checks and remaining verification.
-- [Engine](demo/engine.js): dependency-aware decision rules and CSV export.
-- [Tests](test_engine.cjs): executable failure cases.
+[Decision engine](demo/engine.js) · [Failure cases](test_engine.cjs)
 
 ## Run the tests
 
@@ -46,14 +34,8 @@ With Node.js 18 or newer, from this project folder:
 node --test test_engine.cjs
 ```
 
-## Boundaries
+## What I would validate
 
-This is a client-side simulation with user-entered evidence notes. It does not verify evidence authenticity, identity, authorization, service health, or gate completeness. It does not connect to GitHub Actions, production APIs, customer systems, or deployment controls. Adding a note satisfies a demo input rule; it does not establish that the check was performed.
+The console treats a submitted note as evidence. It cannot verify who wrote it or whether a test ran. Before connecting a release system, I would observe three platform PMs explain the blocked release, identify the owner and distinguish a recommendation from approval. The next technical step would be authenticated evidence references.
 
-## Contribution and next iteration
-
-The portfolio demonstrates problem framing, release policy, acceptance criteria, prioritization, and technical implementation developed with AI assistance. No customer interviews, real launch decisions, or measured business improvements are claimed.
-
-Next: observe three platform PMs completing the blocked-release task; record where they misunderstand dependencies or mistake a recommendation for approval. Use those findings to revise the experience before designing authenticated evidence integrations.
-
-[Back to Sai's portfolio](../../README.md)
+Independent, AI-assisted case study by Sai Krishna Banda. [Back to the portfolio](../../README.md)

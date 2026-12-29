@@ -1,41 +1,23 @@
-# Validation record
+# AgentTrace verification
 
-Implementation check: 2026-10-05.
+[Passing portfolio run](https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/actions/runs/52563350527) · [Reproduction instructions](../../CONTRIBUTING.md)
 
-## Passed
+## Engine and command line
 
-- 18 Node behavioral tests in `tests/engine.test.js` passed.
-- DOM integration runner `tests/dom.cjs` passed using jsdom: initial HOLD, attention filtering, clean/sparse scenarios, policy changes, invalid import retention, valid import, HTML-as-text escaping and both export triggers. File reads and download APIs are simulated in this runner; it does not establish actual browser download or layout behavior.
-- Browser script syntax checks passed for engine.js, sample.js, app.js and the Playwright runner.
-- Command-line checks: risky sample exits 2 with HOLD; clean sample exits 0 with READY FOR HUMAN REVIEW; sparse sample exits 2 with INSUFFICIENT EVIDENCE.
-- Engine coverage includes unauthorized tools, missing approval, approved actions, blocked attempts, baseline violations, unpaired safety failures, segment regressions hidden by overall averages, incomplete evidence, sample-size gates, metric thresholds, nearest-rank p95, invalid inputs, duplicate identities and memo content.
+Eighteen Node tests passed. They cover paired cases, missing evidence, coverage by segment, sample sizes, thresholds, nearest-rank p95, duplicate identities, policy violations and memo content.
 
-## Browser checks pending
+| Sample | Expected and observed verdict | CLI exit code |
+| --- | --- | ---: |
+| Risky | HOLD | 2 |
+| Clean | READY FOR HUMAN REVIEW | 0 |
+| Sparse | INSUFFICIENT EVIDENCE | 2 |
 
-The Playwright runner is included as `tests/browser.cjs`. Chromium was not installed in the build environment, and both browser download attempts returned invalid ZIP archives. The runner could not launch; no real-browser pass, visual layout pass, screenshot, accessibility audit, or cross-browser result is claimed.
+## Browser
 
-The runner exercises initial evaluation, case filtering, trace expansion, clean/sparse scenarios, policy editing, invalid/valid JSON imports, imported HTML rendered as text, memo/data exports and mobile overflow. It captures screenshots when run successfully.
+The [browser runner](tests/browser.cjs) passed 11 workflow checks in Chrome. These include the initial hold, attention filter, trace expansion, clean and sparse samples, threshold changes, invalid and valid JSON imports, treating imported markup as text, memo and dataset downloads, and a 390-pixel overflow check.
 
-To run it in an environment with browser downloads available:
+The separate [DOM tests](tests/dom.cjs) use jsdom and simulated file APIs to cover policy import, validation, reset, export and round trips. Run them with `npm install --no-save jsdom` followed by `node projects/agenttrace/tests/dom.cjs` from the repository root. Policy-file round trips remain a separate manual check in a real browser.
 
-```sh
-npm install --no-save playwright
-npx playwright install chromium
-node tests/browser.cjs
-```
+## Limits
 
-Manual review: open index.html, repeat the three scenarios, use keyboard navigation on controls and disclosures, test imports/exports, and inspect at desktop and mobile widths. Keep any real customer data out of shared test artifacts.
-
-To reproduce the DOM checks separately: `npm install --no-save jsdom`, then `node tests/dom.cjs`.
-
-## Interpretation
-
-These checks establish deterministic behavior on constructed cases. They do not establish model quality, production safety, statistical significance or customer value. Sample case contracts and outcome labels were authored for this project. No live AI models or external customer systems were used.
-
-## Policy portability update — 2026-10-09
-
-Added applied-policy JSON download, validated policy import, and default reset. DOM regression checks cover strict-policy application, form synchronization, rejected imports preserving the active policy, malformed JSON, missing/extra fields, invalid values, size limits, exporting applied values despite unsaved edits, and export/import round-trip.
-
-These checks use jsdom with mocked file selection and download triggers. They inspect the generated Blob contents but do not establish real-browser download, layout, or accessibility behavior. A fresh Chromium download attempt again failed with an invalid ZIP response.
-
-Update verification: the expanded DOM integration runner passed. The repository verification runner passed all 69 existing automated tests and all three CLI scenario checks. No real-browser pass is claimed for the new controls.
+This evaluation compares recorded examples. The checks do not establish model quality, statistical confidence, customer impact, authenticated approval, accessibility compliance or production readiness. Further work includes cross-browser checks and independent review of trace labels.

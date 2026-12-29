@@ -1,6 +1,6 @@
-# Run Sentinel on your old laptop
+# Run Project Sentinel locally
 
-The first setup is private and local. There is no need to share passwords, tokens, or remote desktop credentials in chat.
+The local app runs on one computer with Python 3.10 or newer and stores project history in SQLite.
 
 ## Windows
 
@@ -31,12 +31,10 @@ Then open **http://127.0.0.1:8765** on the same laptop. You can also run `sh sta
 - Start with the included synthetic projects, then create your own project or import an export.
 - Change the interval with `--interval 120` for a two-minute scan. The default is 60 seconds.
 
-## Using another computer
+## Deployment limits
 
-The app currently accepts connections only from the laptop itself. We have not connected or configured your laptop remotely. The next setup step is to identify its operating system and choose an authenticated private access method. Do not enable router port forwarding or change the server to a public bind address as a shortcut.
-
-A shared or internet-facing version needs authentication, HTTPS, process supervision, backup and update procedures. Those are a separate deployment step, not claims of this local MVP.
+The server accepts connections from the same computer only. Keep it bound to the loopback interface. A shared deployment would need authenticated access, HTTPS, operational monitoring, backups and an update process.
 
 ## Optional local AI
 
-The core monitor works without a GPU or a language model. Local-model speed and memory requirements depend on the model and hardware; they have not been benchmarked for your laptop. After confirming your RAM and CPU, select a local Ollama model appropriate for that device. Start Sentinel with `--model` and the installed model name. The AI button adds a draft explanation; it never replaces the deterministic checks.
+The core monitor works without a GPU or language model. For optional draft summaries, install a compatible local Ollama model and pass its name with `--model`. Review the [local model instructions](README.md) before use. All risk checks run independently of the draft.

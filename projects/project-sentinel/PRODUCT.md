@@ -1,56 +1,46 @@
-# Product brief — an early warning system after kickoff
+# Project Sentinel product brief
 
-## Product insight
+[Live demo](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/project-sentinel/static/) · [Sample assessment](examples/atlas-assessment.json) · [Architecture](ARCHITECTURE.md) · [Validation](VALIDATION.md)
 
-The user's idea: a PM should know when an ongoing project is going wrong compared with expectations, and receive useful alerts or suggestions. The problem is not just visualizing a task list. It is turning changes into decisions while enough time remains to act.
+## Why I built it
 
-Primary user: a PM or product owner coordinating a cross-functional delivery project. Discovery assumptions below are hypotheses, not completed user research.
+A due date moves by a week. Two tasks join the plan. The dashboard still says “in progress.” At the next review, the product owner needs to explain what changed since kickoff, which customer commitment is exposed and who can act today.
 
-## Jobs to be done
+I designed Sentinel around a weekly delivery review. Its main constraint is simple. Editing today’s plan must preserve the original commitment. This makes slippage visible even when every task has a plausible new date.
 
-| After kickoff | PM question | Product response |
+## A decision from the Atlas example
+
+Atlas has completed **35.5%** of the original work against **69.9%** expected by the review date. Scope has grown by 25%. With that extra work included, completion is only 28.4%. These figures answer two different questions.
+
+| Question | Measure | Action |
 | --- | --- | --- |
-| A due date changes | What commitment did we originally make? | Preserve baseline and surface slippage |
-| New work appears | What does this do to the agreed scope? | Separate current from baseline points |
-| A dependency stalls | Who is blocked, and who must resolve it? | Show prerequisite IDs, owners and next steps |
-| Teams report “in progress” | Are we actually keeping pace? | Compare weighted reported progress with the dated plan |
-| Costs accumulate | Are we spending faster than delivering? | Budget-to-progress signal with explicit limitations |
-| Defects or decisions remain open | What prevents a responsible release decision? | Quality and decision-latency signals |
-| Updates are old | Can I trust this report? | Highlight stale evidence instead of hiding uncertainty |
+| Are we meeting the commitment? | Progress on original scope versus plan | Ask owners of overdue dependencies for a recovery path. |
+| How much of today’s work is done? | Completion across current scope | Decide which additions to delay or fund. |
+| Is the release ready? | Two critical defects and 19 failing tests out of 120 | Ask QA and Engineering to review defects before setting a release date. |
 
-## MVP decisions
+I would first resolve the release decision and unblock the authentication contract. Moving the deadline without addressing those conditions would hide the reason for the delay. The figures are synthetic and the signals alone cannot establish causation.
 
-- Make the baseline immutable for an existing project ID. This prevents silent resetting of the plan, at the cost of a separate workflow for approved rebaselines.
-- Use deterministic checks for facts and optional AI for interpretation. A model must not determine whether a reported due date is overdue.
-- Require explicit human edits. Suggestions do not change commitments, assign work or message colleagues.
-- Keep the first deployment local and single-user, with SQLite persistence, to make it usable on a personal laptop without cloud costs.
-- Show evidence before recommendations. Correlation is not a root-cause diagnosis.
+## Product choices
 
-## Acceptance criteria delivered
+| Choice | Benefit | Cost |
+| --- | --- | --- |
+| Keep the original baseline | Reviewers can explain changes after kickoff. | An approved replan needs a separate versioning workflow. |
+| Separate acknowledgement from resolution | Reading an alert cannot make the underlying risk disappear. | An owner may see the same issue across multiple reviews. |
+| Use explicit rules for signals | A reviewer can verify the evidence behind an alert. | Thresholds may be too noisy for some teams. |
+| Offer optional local AI drafting | A PM can summarize several issues without delegating changes. | Drafts require human verification and a local model. |
+| Start with single-user storage | A PM can explore projects without a managed service. | Shared access and integrations remain future work. |
 
-1. A PM can create a project baseline without writing JSON.
-2. Updating task status/progress changes health and alerts immediately.
-3. Adding scope preserves the baseline and can trigger a scope-change signal.
-4. Updating spend, quality, capacity and decisions reruns the assessment.
-5. Acknowledgement persists after restart, does not lower health severity, and reopens after evidence changes.
-6. A condition that clears becomes resolved; recurrence becomes open again.
-7. Invalid data does not replace the last valid project.
-8. The background monitor works without an open browser.
-9. An optional AI briefing cannot bypass the detectors or mutate project state.
-10. Every recommendation has an accountable owner and supporting alert evidence.
-11. A reviewer can try the full workflow in a browser without installing anything, with results identical to the local app.
-12. The plan-versus-actual gap is visible over time, not only as a single snapshot.
+## Acceptance criteria
 
-## Metrics to validate with actual users
+- A PM creates a baseline without JSON, updates work and adds scope without overwriting the original plan.
+- Changes to tasks, spend, quality, capacity and pending decisions rerun the assessment. Invalid inputs preserve the previous valid project.
+- Each action identifies its owner and evidence. Acknowledgement persists across reloads. Changed evidence can reopen an alert. Clearing the condition resolves it.
+- The drift chart shows change over time. Browser and Python engines agree on the shared verification cases.
+- The local Python monitor runs with the browser closed while its process is active. The standalone demo requires an open tab for monitoring.
+- Optional AI drafting cannot edit project state or override the underlying checks.
 
-Proposed pilot: ask three PMs to find the most important risk, identify its evidence and owner, update one task, and explain why a risk remains after acknowledgement. Record task success, confusion, time-to-decision and whether the proposed next step is useful. No results have been collected yet.
+## Proposed pilot
 
-Later outcomes to measure: actionable-alert precision judged by users, alert-to-review time, ignored-alert rate, stale-data coverage, and whether interventions prevent surprise changes. Do not claim schedule savings or delivery improvements from synthetic fixtures.
+Ask three product owners to review the same synthetic project. Record the time to identify the most consequential issue, the evidence and the owner. Ask each person to update a task and explain why acknowledging a risk leaves it active. Track missed issues and alerts judged irrelevant.
 
-## Next decisions
-
-- Confirm the laptop OS and resources; install the app and run a real-browser walkthrough.
-- Validate detection thresholds against a real project and identify alert fatigue.
-- Design an approved rebaseline workflow: a change request with reason and approver that creates baseline v2 while keeping v1 visible on the drift chart.
-- Add one authenticated project-system connector before broad integration coverage.
-- Design authorization, data retention, backups and approved notification destinations before shared deployment.
+If the same irrelevant alerts dominate, tune thresholds first. If the main barrier is stale data, prioritize one authenticated connector. If approved replanning is the main friction, add a versioned baseline with a reason, approver and comparison against the original plan. No usability sessions or delivery savings are claimed.

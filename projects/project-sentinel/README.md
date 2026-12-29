@@ -1,11 +1,10 @@
 # Project Sentinel
-### Know when delivery is drifting—and what to do next.
 
-**A working, local project-monitoring application built from Sai Krishna Banda's product idea.** It compares the original plan with current evidence, maintains an alert inbox, and recommends actions a product manager can review.
+[**Open the dashboard**](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/project-sentinel/static/) · [Product brief](PRODUCT.md) · [Architecture](ARCHITECTURE.md) · [Local setup](LAPTOP_SETUP.md) · [Tests](VALIDATION.md)
 
-A project can look busy while delivery deteriorates. Deadlines move, new requests arrive, one engineer becomes the bottleneck, and status updates go stale. Sentinel makes these changes visible before a status meeting.
+**How far has delivery moved from the original plan?** In the synthetic Atlas example, the team expected to have 69.9% of its original work done. It has completed 35.5%, while scope has grown by 25%. A revised task list alone would make that gap hard to see.
 
-**[Try the live demo](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/project-sentinel/static/)** — no install, login or API key. · [Product brief](PRODUCT.md) · [Architecture](ARCHITECTURE.md) · [Laptop setup](LAPTOP_SETUP.md) · [Validation](VALIDATION.md) · [Sample assessment](examples/atlas-assessment.json)
+I built Sentinel to preserve the baseline and give each risk an owner, evidence and a next step. Acknowledging a risk records the review. The alert remains active until the underlying condition clears.
 
 ![Actual Project Sentinel dashboard with synthetic project data](assets/dashboard.jpg)
 

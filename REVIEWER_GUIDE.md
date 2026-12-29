@@ -1,57 +1,31 @@
-# Review the portfolio in five minutes
+# Five minutes with the portfolio
 
-[Profile](README.md) · [All nine projects](PORTFOLIO.md) · [Run a demo](START_HERE.md)
+[Portfolio](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/) · [All ten projects](PORTFOLIO.md) · [Local setup](START_HERE.md)
 
-These independent projects connect product judgment with inspectable implementations. Choose a route below, read the decision, then inspect the evidence.
+Each demo opens with synthetic data. Try changing just one assumption at a time.
 
-## Delivery and product ownership: Project Sentinel
+## Two minutes to make a checkout decision
 
-**Problem hypothesis:** Teams can report activity while drifting from the plan agreed at kickoff.
+Open [Checkout recovery](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/checkout-recovery/). The proposed flow recovers 300 additional orders. It also brings 90 more customers to support, compared with a limit of 50. The modeled contribution is positive. Would you launch?
 
-**Product choice:** Keep the original baseline visible. An acknowledgement records review; the alert resolves only when its underlying condition clears. Changed evidence can reopen it.
+Choose **Fewer questions, same lift**. Only the support result changes. The upper confidence bound now fits the limit. Select **One duplicate charge** to see which rule takes priority.
 
-**Inspect:** [Live demo](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/project-sentinel/static/), [product brief](projects/project-sentinel/PRODUCT.md), [actual dashboard](projects/project-sentinel/assets/dashboard.jpg), and [validation record](projects/project-sentinel/VALIDATION.md).
+[Customer announcement and FAQ](projects/checkout-recovery/PRFAQ.md) · [Decision memo](projects/checkout-recovery/README.md) · [Experiment design](projects/checkout-recovery/EXPERIMENT.md)
 
-**Try:** Read the drift chart, acknowledge a risk, update the associated work, and inspect the alert history. Reload the page (or restart the local server) to check persistence.
+## One minute to assess delivery
 
-**Discuss:** How should a PM approve a legitimate baseline change? What alert volume would make the tool distracting? Which integration should follow a usability study?
+Open [Project Sentinel](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/project-sentinel/static/). In Atlas, compare 35.5% actual progress with the 69.9% plan. Acknowledge a risk and check the active list. The underlying issue still needs an owner. Change **Authentication contract** to **Done** and compare the evidence.
 
-## AI product management: AgentTrace
+[Why the baseline stays fixed](projects/project-sentinel/PRODUCT.md) · [Sample assessment](projects/project-sentinel/examples/atlas-assessment.json)
 
-**Problem hypothesis:** Better aggregate cost and latency can hide a regression for one customer segment or an unauthorized action.
+## One minute to challenge an AI release
 
-**Product choice:** Compare paired cases, check each declared segment, and treat executed tool-policy violations as blockers. The best verdict advances the candidate to human review.
+Open [AgentTrace](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/agenttrace/) and filter to **Needs attention**. Compare the 91.7% overall success rate with 75% in Billing. Expand case 09 and inspect the refund approval. Switch to the clean scenario and export a memo.
 
-**Inspect:** [Product brief](projects/agenttrace/PRODUCT.md), [data contract](projects/agenttrace/DATA_CONTRACT.md), and [validation record](projects/agenttrace/VALIDATION.md).
+[Review criteria](projects/agenttrace/PRODUCT.md) · [Data contract](projects/agenttrace/DATA_CONTRACT.md)
 
-**Try:** Compare risky, clean, and missing-coverage scenarios. Inspect Billing and the tool traces, then export a review memo.
+## One minute to choose what to cut
 
-**Discuss:** Who supplies trusted success labels and approval evidence? What sample size is appropriate? How would repeated runs and statistical uncertainty change the release decision?
+Open the [investment planner](https://bsaikrishnapm-source.github.io/enterprise-roadmap/demo/). Lower routing confidence from 0.60 to 0.40, then select **Compare investment options**. The adoption dashboard replaces routing suggestions. The next step is to test which assumption deserves confidence before committing four team-weeks.
 
-## Platform product management: API Launch Readiness
-
-**Problem hypothesis:** A release can appear ready even when dependencies or evidence remain incomplete.
-
-**Product choice:** Make ownership, evidence, dependencies, and critical blockers explicit before a go/no-go review.
-
-**Inspect:** [Product brief](projects/api-launch-readiness/PRODUCT.md), [decision log](projects/api-launch-readiness/DECISIONS.md), and [validation record](projects/api-launch-readiness/VALIDATION.md).
-
-**Try:** Compare the three presets, remove an evidence note, and inspect the resulting dependency explanation.
-
-**Discuss:** Who owns gate definitions? Which gates should block every release? How would teams prevent stale evidence from becoming a checkbox exercise?
-
-## Reproduce the core checks
-
-From this repository's root, with Python 3.10+ and Node.js 20+:
-
-```sh
-python3 scripts/verify.py
-```
-
-Windows: `py -3 scripts/verify.py`.
-
-The runner covers Sentinel's Python/HTTP tests, both JavaScript decision engines, and three AgentTrace CLI scenarios. It exits nonzero when any check fails. Browser tests remain separate. See [contributing](CONTRIBUTING.md) for the verification scope.
-
-## Evidence boundary
-
-Examples are synthetic and the implementations are AI-assisted. Tests establish behavior on constructed cases; they do not establish customer demand, measured business impact, model quality, or production readiness. Product briefs distinguish working behavior from proposed discovery and future integrations.
+[Stakeholder memo](https://github.com/bsaikrishnapm-source/enterprise-roadmap/blob/main/STAKEHOLDER_MEMO.md) · [Decision log](https://github.com/bsaikrishnapm-source/enterprise-roadmap/blob/main/DECISIONS.md)

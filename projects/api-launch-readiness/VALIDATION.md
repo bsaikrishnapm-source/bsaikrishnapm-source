@@ -1,22 +1,21 @@
-# Validation record
+# API launch readiness verification
 
-## Completed — 2026-09-27
+[Passing portfolio run](https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/actions/runs/52563350527) · [Run the tests](../../CONTRIBUTING.md)
 
-`node --test test_engine.cjs`: **12 tests passed** using Node 24.19.0.
+## Decision engine
 
-Coverage includes critical override, dependency propagation, pilot and ready scenarios, higher threshold, missing evidence and owner, cycles, absent dependencies, invalid configuration, CSV escaping and formula-prefix handling, deterministic output, and input immutability.
+Twelve tests passed with `node --test test_engine.cjs`. Coverage includes critical blockers, dependency propagation, pilot and ready scenarios, thresholds, missing evidence and owners, cycles, absent dependencies, invalid configuration, CSV escaping, deterministic output and input immutability.
 
-## Browser verification boundary
+## Browser
 
-Real-browser verification was attempted with Playwright, but Chromium was unavailable and the browser download failed. No screenshots, mobile rendering results, browser download results, or accessibility pass are claimed.
+The [portfolio browser runner](../../scripts/browser.cjs) exercised the following in Chrome.
 
-## Manual checklist — pending
+- Opened the blocked, pilot and ready scenarios and checked their recommendations.
+- Raised the threshold to 95%, removed access evidence and checked the dependent pilot gate.
+- Cleared the threshold, verified that export was disabled, then restored it.
+- Downloaded the CSV and verified the seven rows and their failure explanations.
+- Checked for page overflow at widths of 1440, 768, 390 and 320 pixels.
 
-- Open the demo at desktop and 390px width; check clipping and readable labels.
-- Navigate all fields and export using only the keyboard; inspect visible focus.
-- Try blocked, pilot, and ready presets; clear evidence to inspect the dependency explanation.
-- Clear the threshold and confirm export is disabled; restore a valid threshold and export.
-- Open the CSV in a spreadsheet and confirm quotes and line breaks remain intact.
-- Check screen-reader announcement behavior after editing evidence.
+## Remaining review
 
-No usability participants, production release, independent security review, or customer impact measurement have been completed.
+Review the controls and dynamic announcements with keyboard and screen-reader users. Inspect CSV behavior across spreadsheet applications and check other browsers. No production launch approval, customer study or security audit has taken place.

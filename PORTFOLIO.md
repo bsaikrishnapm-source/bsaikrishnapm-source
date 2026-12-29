@@ -1,52 +1,36 @@
 # Product portfolio
 
-Nine independent projects exploring AI evaluation, delivery management, platform decisions, and product analytics.
+[Portfolio site](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/) · [Profile](README.md) · [Five-minute walkthrough](REVIEWER_GUIDE.md) · [Run locally](START_HERE.md)
 
-[Profile](README.md) · [Run the demos](START_HERE.md) · [Roadmap](ROADMAP.md)
+Ten independent case studies by Sai Krishna Banda. Each has a browser demo, a written decision and a way to reproduce the analysis. All examples use synthetic data.
 
-## Start with a live demo
+## Payments and growth
 
-[Try AgentTrace](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/agenttrace/) to compare agent runs, or [try API Launch Readiness](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/api-launch-readiness/demo/) to inspect release blockers. Both open directly in a browser with synthetic examples and no API key.
-
-For delivery monitoring, [open the Project Sentinel live demo](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/project-sentinel/static/) or follow its [local setup guide](projects/project-sentinel/LAPTOP_SETUP.md).
-
-## Choose a project by the decision
-
-| Project | Product question | Review first |
+| Project | Product decision | Evidence |
 | --- | --- | --- |
-| **[Project Sentinel](projects/project-sentinel)** | Where is delivery drifting from the kickoff baseline, and who should act? | [Live demo](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/project-sentinel/static/) · [Product brief](projects/project-sentinel/PRODUCT.md) · [Dashboard](projects/project-sentinel/assets/dashboard.jpg) |
-| **[AgentTrace](projects/agenttrace)** | Should an agent change advance to human release review? | [Product brief](projects/agenttrace/PRODUCT.md) · [Data contract](projects/agenttrace/DATA_CONTRACT.md) |
-| [API Launch Readiness](projects/api-launch-readiness) | Is there enough evidence to advance a platform release? | [Product brief](projects/api-launch-readiness/PRODUCT.md) · [Decision log](projects/api-launch-readiness/DECISIONS.md) |
-| [AI Cost Quality Lab](https://github.com/bsaikrishnapm-source/ai-cost-quality-lab) | Which approach meets quality and latency needs at an acceptable cost? | [Decision memo](https://github.com/bsaikrishnapm-source/ai-cost-quality-lab/blob/main/PRODUCT.md) |
-| [Workflow Adoption](https://github.com/bsaikrishnapm-source/workflow-adoption) | Where should the next onboarding experiment focus? | [Experiment plan](https://github.com/bsaikrishnapm-source/workflow-adoption/blob/main/EXPERIMENT.md) |
-| [Enterprise Roadmap](https://github.com/bsaikrishnapm-source/enterprise-roadmap) | What should the team fund within limited capacity? | Repository case study and interactive planner |
-| [Permission-Aware Retrieval](https://github.com/bsaikrishnapm-source/permission-aware-retrieval) | Which evidence may an assistant use? | Repository requirements and evidence-review demo |
-| [Agent Action Approvals](https://github.com/bsaikrishnapm-source/agent-action-approvals) | When should an action require human approval? | Repository requirements and approval simulator |
-| [Ticket Routing](https://github.com/bsaikrishnapm-source/ticket-routing) | Where should automation stop and escalation begin? | Repository case study and triage demo |
+| [Checkout recovery](projects/checkout-recovery) | Would you ship higher conversion if support demand exceeded capacity? | [Experiment](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/checkout-recovery/) · [PR/FAQ](projects/checkout-recovery/PRFAQ.md) · [SQL](projects/checkout-recovery/metrics.sql) |
+| [Workflow adoption](https://github.com/bsaikrishnapm-source/workflow-adoption) | Which onboarding step deserves the next test? | [Funnel](https://bsaikrishnapm-source.github.io/workflow-adoption/demo/) · [Experiment plan](https://github.com/bsaikrishnapm-source/workflow-adoption/blob/main/EXPERIMENT.md) |
+| [Refund approvals](https://github.com/bsaikrishnapm-source/agent-action-approvals) | Should an approval survive a change in refund amount? | [Simulator](https://bsaikrishnapm-source.github.io/agent-action-approvals/demo/) · [Requirements](https://github.com/bsaikrishnapm-source/agent-action-approvals/blob/main/PRODUCT.md) |
 
-## Implementation evidence
+## Platforms and execution
 
-These are recorded checks from the implementation work, not fresh test runs or business outcomes.
-
-| Project group | Recorded verification | Remaining verification |
+| Project | Product decision | Evidence |
 | --- | --- | --- |
-| Project Sentinel | 50 Python tests; Python/browser parity check; 15 real-browser workflow checks; desktop and mobile screenshot inspection | Full accessibility audit, cross-browser coverage, laptop deployment, and real-model inference |
-| AgentTrace | 18 Node engine tests; three CLI scenarios; DOM integration checks | Real-browser layout, downloads, and accessibility |
-| API Launch Readiness | 12 automated engine tests | Browser rendering, exports, and accessibility |
-| Original six standalone repositories | 45 Node decision tests; six Python baseline entry points | Browser rendering and accessibility |
+| [Project Sentinel](projects/project-sentinel) | When should a project owner intervene after kickoff? | [Dashboard](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/project-sentinel/static/) · [Brief](projects/project-sentinel/PRODUCT.md) · [Architecture](projects/project-sentinel/ARCHITECTURE.md) |
+| [API launch readiness](projects/api-launch-readiness) | What blocks a limited pilot even when most gates pass? | [Console](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/api-launch-readiness/demo/) · [Decision log](projects/api-launch-readiness/DECISIONS.md) |
+| [Enterprise roadmap](https://github.com/bsaikrishnapm-source/enterprise-roadmap) | Which work deserves funding when capacity is fixed? | [Planner](https://bsaikrishnapm-source.github.io/enterprise-roadmap/demo/) · [Stakeholder memo](https://github.com/bsaikrishnapm-source/enterprise-roadmap/blob/main/STAKEHOLDER_MEMO.md) |
 
-Detailed records: [Sentinel](projects/project-sentinel/VALIDATION.md) · [AgentTrace](projects/agenttrace/VALIDATION.md) · [API Launch Readiness](projects/api-launch-readiness/VALIDATION.md). Each standalone repository also includes a validation record.
+## AI products and operations
 
-## Where the code lives
+| Project | Product decision | Evidence |
+| --- | --- | --- |
+| [AgentTrace](projects/agenttrace) | Which customer segment regresses after a faster agent release? | [Workbench](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/agenttrace/) · [Release criteria](projects/agenttrace/PRODUCT.md) |
+| [AI cost and quality](https://github.com/bsaikrishnapm-source/ai-cost-quality-lab) | How much human review can a pilot afford? | [Cost model](https://bsaikrishnapm-source.github.io/ai-cost-quality-lab/demo/) · [Decision memo](https://github.com/bsaikrishnapm-source/ai-cost-quality-lab/blob/main/PRODUCT.md) |
+| [Support ticket routing](https://github.com/bsaikrishnapm-source/ticket-routing) | How can a correct queue still leave an urgent case unattended? | [Triage](https://bsaikrishnapm-source.github.io/ticket-routing/demo/) · [Evaluation](https://github.com/bsaikrishnapm-source/ticket-routing/blob/main/EVALUATION.md) |
+| [Permission-aware retrieval](https://github.com/bsaikrishnapm-source/permission-aware-retrieval) | When should a knowledge assistant withhold an answer? | [Evidence review](https://bsaikrishnapm-source.github.io/permission-aware-retrieval/demo/) · [Requirements](https://github.com/bsaikrishnapm-source/permission-aware-retrieval/blob/main/PRODUCT.md) |
 
-Project Sentinel, AgentTrace, and API Launch Readiness live in this repository's `projects/` directory. The other six projects live in the separate repositories linked above. Each runs independently.
+## How to interpret the results
 
-Project Sentinel, AgentTrace and API Launch Readiness are available as live GitHub Pages demos and as local browser files. Sentinel's full application also runs as a local Python server with SQLite. The original six browser demos live under `demo/index.html` in their respective repositories.
+I use AI assistance in development. The demos use constructed examples and explicit rules. Ticket confidence values and AgentTrace outcomes are supplied inputs. Sentinel’s optional local model adapter has mock tests. Production integrations, live model quality and customer impact remain unverified.
 
-## Evidence and authorship
-
-These are independent, AI-assisted portfolio demonstrations using constructed data and assumptions. No customer interviews, business-impact experiments, or employer deployments are claimed. Ticket-routing scores are hypothetical classifier inputs, not measured model outputs.
-
-Core evaluations use explicit rules. Project Sentinel offers an optional local-model adapter, tested with mocked responses; no successful live-model evaluation is claimed. AgentTrace evaluates imported run records and does not execute or independently grade an AI model.
-
-The product briefs separate implemented behavior from proposed discovery, experiments, integrations, and production controls.
+[Verification guide](CONTRIBUTING.md) · [Automated runs](https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/actions/workflows/verify.yml) · [Product roadmap](ROADMAP.md)

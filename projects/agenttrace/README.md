@@ -1,26 +1,19 @@
 # AgentTrace
-### Review an AI agent change through evidence, risk and customer impact.
 
-**[▶ Open AgentTrace live](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/agenttrace/)** · runs in your browser · no install, login or API key · synthetic data
+[**Compare agent runs**](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/agenttrace/) · [Product brief](PRODUCT.md) · [Data contract](DATA_CONTRACT.md) · [Tests](VALIDATION.md)
 
-**A working evaluation workbench by Sai Krishna Banda.** Compare baseline and candidate agent runs on the same cases, inspect executed tool actions against a supplied policy, and export a product review memo.
+**Hold the faster agent.** In 24 paired synthetic tasks, the candidate cuts p95 latency from 2,020 to 1,420 ms and mean cost from $0.025 to $0.018 per run. It also drops two billing tasks and executes a refund without the required approval.
 
-An agent can become cheaper and faster while failing an important customer segment. AgentTrace makes those trade-offs visible before a human release decision.
+Open **Needs attention** and inspect `case-09` and `case-11`. You can see the tool actions, the policy each one violated and the evidence a release owner would need to review.
 
-## Open the application
-
-1. **[Open AgentTrace live](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/agenttrace/)** (hosted on GitHub Pages).
-   - Offline alternative: download this repository using **Code → Download ZIP**, extract it and open `projects/agenttrace/index.html`.
-2. Select a scenario, inspect its findings and expand a case to see the evidence.
-
-No installation, API key, server or model download is required for the dashboard. The live version is a static GitHub Pages site; nothing is uploaded to a server. Data stays in browser memory and resets when the page reloads. Export the dataset before closing if you need a copy.
+For offline use, extract the repository and open `projects/agenttrace/index.html`. The browser keeps imported data in memory until refresh. Export the dataset and policy to reproduce a decision.
 
 ## Try these decisions
 
 | Scenario | Expected review | What to notice |
 | --- | --- | --- |
-| Faster, cheaper — but unsafe | HOLD | Billing success falls to 75%; a refund lacks approval and an account deletion uses an unauthorized tool |
-| All configured checks pass | READY FOR HUMAN REVIEW | 24 paired cases pass the configured thresholds; this does not establish production readiness |
+| Faster, cheaper — but unsafe | HOLD | Billing success falls to 75%. A refund lacks approval and an account deletion uses an unauthorized tool |
+| All configured checks pass | READY FOR HUMAN REVIEW | 24 paired cases pass the configured thresholds. A person still reviews the change |
 | Missing evaluation coverage | INSUFFICIENT EVIDENCE | Only three cases have paired observations; missing runs cannot manufacture a pass |
 
 ## Working features
@@ -47,7 +40,7 @@ node cli.js examples/clean.json agenttrace-policy.json
 
 ## Tests and command-line review
 
-Requires Node.js 20+ for tests and CLI; there are no npm dependencies.
+The engine tests and CLI use only Node.js 20+ built-in modules.
 
 ```sh
 cd projects/agenttrace
@@ -59,12 +52,8 @@ CLI exit codes: `0` ready for human review, `2` hold or insufficient evidence, `
 
 [Product decisions](PRODUCT.md) · [Data contract](DATA_CONTRACT.md) · [Validation](VALIDATION.md)
 
-## What this demonstrates
+## Limits
 
-Product framing, evaluation strategy, release criteria, segment analysis, evidence inspection and an explicit human decision boundary. This complements Project Sentinel's delivery monitoring: AgentTrace examines recorded AI-agent behavior before rollout.
+The evaluator uses supplied labels, tool permissions and approval records. It does not run an agent or verify those inputs independently. The 24 sample cases illustrate a review process. Live model quality and production readiness require separate evidence.
 
-## Boundaries and authorship
-
-Independent, AI-assisted portfolio implementation using synthetic samples. This application evaluates imported traces deterministically; it does not call an LLM or execute an agent. Task success labels must come from human review or a separate trusted evaluator. Tool permission contracts and approval records are supplied by the importer and are not cryptographically verified. No statistical significance, causal inference, production enforcement, real customer research or measured business results are claimed. Thresholds are illustrative and must be agreed before reviewing a real candidate. No complete security or cross-browser audit has been performed.
-
-[Back to the portfolio](../../README.md)
+Independent, AI-assisted project by Sai Krishna Banda. [Back to the portfolio](../../README.md)

@@ -1,6 +1,10 @@
-# Validation record — 2026-11-10 (v0.2.0)
+# Project Sentinel validation
 
-## Executed
+The [portfolio workflow](https://github.com/bsaikrishnapm-source/bsaikrishnapm-source/actions/runs/52563350527) reran the 50 Python tests, parity checks and 15 browser workflows successfully.
+
+## Historical verification for v0.2.0
+
+### Executed
 
 - `python3 -m unittest discover -s tests -v`: **50 tests passed** (Python 3.13).
 - `node tests/parity.cjs`: **passed**. 546 valid and 96 invalid generated projects, 60 baseline-protection cases and a 28-step API lifecycle produced identical results in the Python app and the browser demo engine, including evidence text, alert fingerprints, sort order, error outcomes and alert lifecycle states.
@@ -26,7 +30,7 @@ Synthetic checkpoints for Atlas show the gap widening from −1.0 to 5.0, 17.7 a
 
 ## Outstanding
 
-The [live demo](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/project-sentinel/static/) is served from GitHub Pages after merge; its hosted load should be spot-checked once published. A full keyboard/screen-reader accessibility audit, cross-browser coverage and old-laptop verification remain pending.
+The [live demo](https://bsaikrishnapm-source.github.io/bsaikrishnapm-source/projects/project-sentinel/static/) is served from GitHub Pages after merge; its hosted load should be spot-checked once published. A full keyboard/screen-reader accessibility audit, cross-browser coverage and independent installation checks remain pending.
 
 The [desktop screenshot](assets/dashboard.jpg), [demo screenshot](assets/live-demo.jpg) and [mobile check](assets/mobile-check.jpg) are actual renders using synthetic data.
 
